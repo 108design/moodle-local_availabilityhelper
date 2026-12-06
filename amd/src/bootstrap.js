@@ -13,11 +13,29 @@
  * licensing restrictions are prohibited. See LICENSE.md for the full terms.
  */
 
+import Config from 'core/config';
 import {connect} from './adapter_yui';
 import {analyse} from './analyzer';
 import {analyseBranches} from './branches';
 import {create as createScenarios} from './scenarios';
 import * as UI from './ui';
+
+// Embedded Moodle editors need the same panel assets as native activity/section forms.
+let panelStyles;
+const ensurePanelStyles = () => {
+    document.body.classList.add('local-availabilityhelper-admin-help-page');
+    if (document.querySelector('link[href*="/local/availabilityhelper/styles/context_help.css"]')) {
+        return Promise.resolve();
+    }
+    return panelStyles ||= new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = Config.wwwroot + '/local/availabilityhelper/styles/context_help.css?rev=' + (Config.jsrev || 0);
+        link.addEventListener('load', resolve, {once: true});
+        link.addEventListener('error', reject, {once: true});
+        document.head.append(link);
+    });
+};
 
 const contentVisibleWhenUnavailable = () => {
     const moduleName = document.querySelector('[name="modulename"]')?.value;
@@ -58,10 +76,10 @@ export const init = (cmid = 0, section = null, explanation = null) => {
                 target = null;
             }
         };
-        ready ||= UI.initialise(editor, cmid, refresh, explanation, () => {
+        ready ||= ensurePanelStyles().then(() => UI.initialise(editor, cmid, refresh, explanation, () => {
             checkInputs();
             refresh();
-        });
+        }, document.querySelector('#id_availabilityconditionsjson')?.dataset.availabilityHelperScope || ''));
         timer = window.setTimeout(async() => {
             await ready;
             refresh();

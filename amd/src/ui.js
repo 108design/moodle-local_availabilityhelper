@@ -732,7 +732,7 @@ const createTabs = (panel, analysis, cmid, help) => {
  * @param {Function} reviewInputs Show unfinished inputs for this explicit review
  * @returns {Promise<void>}
  */
-export const initialise = async(editor, cmid, evaluateDraft, explanation, reviewInputs) => {
+export const initialise = async(editor, cmid, evaluateDraft, explanation, reviewInputs, scope = '') => {
     if (toggleButton) {
         return;
     }
@@ -778,6 +778,12 @@ export const initialise = async(editor, cmid, evaluateDraft, explanation, review
     }
     details = document.createElement('div');
     details.className = 'local-availabilityhelper__details';
+    if (scope) {
+        const scopeNotice = document.createElement('p');
+        scopeNotice.className = 'local-availabilityhelper-scope alert alert-info';
+        scopeNotice.textContent = scope;
+        analysis.append(scopeNotice);
+    }
     analysis.append(note, details);
     const tabs = createTabs(panel, analysis, cmid, helpPanel);
 
