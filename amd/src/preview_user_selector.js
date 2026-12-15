@@ -37,7 +37,7 @@ export const load = (cmid, data) => call([{
  * @returns {Promise<void>}
  */
 export const transport = async(selector, query, success) => {
-    const {cmid, searchShort, noMatches, searchFailed} = document.querySelector(selector).dataset;
+    const {cmid, sectionid, searchShort, noMatches, searchFailed} = document.querySelector(selector).dataset;
     const search = query.trim();
     if (search.length < 2) {
         success(searchShort);
@@ -45,7 +45,7 @@ export const transport = async(selector, query, success) => {
     }
     let response;
     try {
-        response = await load(Number(cmid), {search});
+        response = await load(Number(cmid), {search, sectionid: Number(sectionid || 0)});
     } catch {
         success(searchFailed);
         return;

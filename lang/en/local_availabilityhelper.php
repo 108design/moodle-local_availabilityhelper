@@ -169,7 +169,7 @@ $string['previewdeleting'] = 'The activity is scheduled for deletion.';
 $string['previewhidden'] = 'The activity is hidden from this account.';
 $string['previewviewcapability'] = 'This account lacks permission to view the activity.';
 $string['previewotherrestriction'] = 'Moodle restricts access to this activity. The activity or course format did not provide a more specific reason.';
-$string['previewpermission'] = 'You do not have permission to preview participants in this activity.';
+$string['previewpermission'] = 'You do not have permission to preview participants here.';
 $string['previewuserunavailable'] = 'This account is unavailable for preview in this course.';
 $string['availabilityhelper:preview'] = 'Check activity access for other enrolled participants';
 $string['helptopics'] = 'Help topics';
@@ -194,3 +194,19 @@ $string['updateinfo_line'] = 'This package identifies a different release line f
 $string['updateinfo_mismatch'] = 'The embedded publisher record could not be verified against the installed plugin\'s publisher information.';
 $string['updateinfo_unavailable'] = 'Publisher information for the selected package could not be read.';
 $string['updateinfo_choice'] = 'Review the package source and Moodle\'s validation details before continuing. Use "{$a}" below to cancel.';
+
+$string['previewsectionscope'] = 'This preview checks access to the saved section. Check each activity or resource to see whether the account has full access to it.';
+
+$string['previewsectionsaved'] = 'Moodle checks the saved section. Save changes before checking again.';
+
+$string['previewsectionallowed'] = 'Section accessible';
+
+$string['previewsectiondenied'] = 'Section access blocked';
+
+$string['previewsectionhidden'] = 'This section is hidden from the account.';
+
+$string['topic_sectionpreview_body'] = 'Select an actively enrolled test account, then choose "Check access". Moodle checks the saved section, including its visibility and availability conditions. Conditions supplied by installed restrictions are evaluated by Moodle itself. Save changes to the section before checking again. Each activity or resource can have additional restrictions or permissions, so check it separately for the full access result. Account search requires participant-list access, access to all groups and the participant preview permission.';
+
+$string['detail_sectionpreview'] = 'Section preview';
+
+$string['detail_sectionpreview_help'] = 'Checks the saved section for the selected account. For full access, check the individual activity or resource. Unsaved changes are not included.';

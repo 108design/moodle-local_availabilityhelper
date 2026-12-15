@@ -43,7 +43,7 @@ $string['aiproviderid_desc'] = 'Wähle eine Moodle-Anbieterinstanz mit aktiviert
 $string['previewsearchshort'] = 'Gib mindestens zwei Zeichen des Namens ein.';
 $string['previewsearchfailed'] = 'Die Suche konnte nicht geladen werden. Versuche es erneut.';
 $string['previewrequestfailed'] = 'Die Vorschau konnte nicht geladen werden. Prüfe die Auswahl und versuche es erneut.';
-$string['previewpermission'] = 'Dir fehlt die Berechtigung für die Teilnehmervorschau dieser Aktivität.';
+$string['previewpermission'] = 'Du hast hier keine Berechtigung für die Teilnehmervorschau.';
 $string['topic_analysis_body'] = 'Wähle „Helfer für Voraussetzungen öffnen“ neben „Voraussetzungen“. Die Analyse aktualisiert sich nach einer kurzen Eingabepause und zeigt Befunde und Zugangswege für deinen Entwurf. Bei Aktivitäten bezieht sie die beim Öffnen gespeicherten Regeln des direkten Abschnitts ein. Regelverweise führen zur betreffenden Regel. Abschnittsregeln öffnen sich in einem neuen Tab. Bei vielen Regeln kannst du einzelne Szenarien aufklappen.';
 $string['topic_analysis_review'] = 'Bei einer neuen Voraussetzung erscheinen Hinweise zu fehlenden Eingaben, sobald du eine weitere Voraussetzung hinzufügst, speicherst oder „Eingaben prüfen“ wählst. Die farbigen Symbole öffnen und schließen die Hinweise direkt an der jeweiligen Voraussetzung. Im Reiter „Analyse“ findest du alle Befunde zusammen.';
 $string['topic_explanation_body'] = 'Bei einem nachgewiesenen Konflikt schlägt die KI mögliche Ziele vor. Zu jedem Ziel siehst du, welche Voraussetzung du prüfen und welche du beibehalten kannst. Über die Verweise kommst du direkt zur jeweiligen Voraussetzung. Die Änderungen nimmst du selbst im Editor vor. Moodle sendet Regeltypen, Positionen, erkannte Konflikte und bei Abschlussregeln den eingestellten Abschlussstatus an den konfigurierten KI-Anbieter. Namen, Kennungen der Aktivitäten und Teilnehmerdaten bleiben im Moodle-Kurs. Moodle protokolliert Anfrage und Antwort unter deinem Konto.';
@@ -53,3 +53,11 @@ $string['detail_analysis_help'] = 'Die Analyse aktualisiert sich automatisch, we
 $string['updateinfo_choice'] = 'Kontrolliere vor dem Fortfahren die Paketquelle und Moodles Prüfergebnisse. Mit „{$a}“ unten kannst du abbrechen.';
 
 $string['branchinvalid'] = 'Vervollständige die leeren Regelgruppen, um die Zugangswege zu prüfen.';
+
+$string['previewsectionscope'] = 'Diese Vorschau prüft den Zugang zum gespeicherten Abschnitt. Ob das Konto vollständigen Zugriff auf eine Aktivität oder Ressource hat, siehst du nur bei der jeweiligen Aktivität oder Ressource.';
+
+$string['previewsectionsaved'] = 'Moodle prüft den gespeicherten Abschnitt. Speichere Änderungen vor einer erneuten Prüfung.';
+
+$string['topic_sectionpreview_body'] = 'Wähle ein aktiv eingeschriebenes Testkonto und klicke auf „Zugang prüfen“. Moodle prüft den gespeicherten Abschnitt einschließlich Sichtbarkeit und Voraussetzungen. Regeln installierter Erweiterungen wertet Moodle selbst aus. Speichere Änderungen am Abschnitt vor einer erneuten Prüfung. Aktivitäten und Ressourcen können zusätzliche Voraussetzungen oder Berechtigungen haben. Prüfe deshalb den vollständigen Zugriff jeweils dort. Die Kontosuche erfordert die Rechte für die Teilnehmerliste, den Zugriff auf alle Gruppen und die Teilnehmervorschau.';
+
+$string['detail_sectionpreview_help'] = 'Prüft den gespeicherten Abschnitt für das gewählte Konto. Prüfe den vollständigen Zugriff bei der einzelnen Aktivität oder Ressource. Ungespeicherte Änderungen sind nicht enthalten.';

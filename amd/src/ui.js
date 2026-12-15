@@ -42,7 +42,8 @@ const PREVIEW_KEYS = [
     'previewheading', 'previewsaved', 'previewplaceholder', 'previewparticipant', 'previewcheck',
     'previewsearchshort', 'previewnomatches', 'previewsearchfailed', 'previewremove',
     'previewrequestfailed', 'previewchecking', 'previewallowed', 'previewblocked',
-    'previewcourse', 'previewsection', 'previewactivity',
+    'previewcourse', 'previewsection', 'previewactivity', 'previewsectionscope', 'previewsectionsaved',
+    'previewsectionallowed', 'previewsectiondenied',
 ];
 
 const EXPLANATION_KEYS = [
@@ -659,13 +660,13 @@ const createButton = (classes, key) => {
     return button;
 };
 
-const createTabs = (panel, analysis, cmid, help) => {
+const createTabs = (panel, analysis, cmid, help, sectionid) => {
     const list = document.createElement('div');
     list.className = 'nav nav-tabs nav-fill px-3 flex-nowrap';
     list.setAttribute('role', 'tablist');
     list.setAttribute('aria-label', text('paneltitle'));
     const views = [{key: 'panelanalysis', content: analysis}];
-    if (cmid) {
+    if (cmid || sectionid) {
         views.push({key: 'previewheading', content: document.createElement('div')});
     }
     if (help) {
@@ -685,7 +686,7 @@ const createTabs = (panel, analysis, cmid, help) => {
         return button;
     });
     panel.append(list, ...views.map(view => view.content));
-    const activatePreview = cmid ? mountPreview(views[1].content, cmid, text) : null;
+    const activatePreview = cmid || sectionid ? mountPreview(views[1].content, cmid, text, sectionid) : null;
     let current = 0;
     const select = index => {
         current = index;
@@ -730,13 +731,15 @@ const createTabs = (panel, analysis, cmid, help) => {
  * @param {Function} evaluateDraft Run any pending live edit before opening the panel
  * @param {?Object} explanation Configuration for the optional AI action
  * @param {Function} reviewInputs Show unfinished inputs for this explicit review
+ * @param {string} scope Editor scope
+ * @param {number} sectionid Saved section ID if section preview is enabled
  * @returns {Promise<void>}
  */
-export const initialise = async(editor, cmid, evaluateDraft, explanation, reviewInputs, scope = '') => {
+export const initialise = async(editor, cmid, evaluateDraft, explanation, reviewInputs, scope = '', sectionid = 0) => {
     if (toggleButton) {
         return;
     }
-    const keys = [...STRING_KEYS, ...(cmid ? PREVIEW_KEYS : []), ...(explanation ? EXPLANATION_KEYS : [])];
+    const keys = [...STRING_KEYS, ...(cmid || sectionid ? PREVIEW_KEYS : []), ...(explanation ? EXPLANATION_KEYS : [])];
     const values = await getStrings(keys.map(key => ({key, component: 'local_availabilityhelper'})));
     strings = Object.fromEntries(keys.map((key, index) => [key, values[index]]));
     checkInputs = reviewInputs;
@@ -785,7 +788,7 @@ export const initialise = async(editor, cmid, evaluateDraft, explanation, review
         analysis.append(scopeNotice);
     }
     analysis.append(note, details);
-    const tabs = createTabs(panel, analysis, cmid, helpPanel);
+    const tabs = createTabs(panel, analysis, cmid, helpPanel, sectionid);
 
     toggleButton = createButton('btn btn-primary btn-sm local-availabilityhelper__entry', 'panelopen');
     const entryLabel = document.createElement('span');

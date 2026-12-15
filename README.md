@@ -33,7 +33,7 @@ Install the ZIP in **Site administration → Plugins → Install plugins**, or p
 Open an activity or course section for editing, expand **Restrict access** and select **Open Availability Helper**.
 
 - **Analysis** updates after a short pause in editing. Each access path lists the conditions that must pass together. For activities, the report also includes the saved rules of the containing section as they were when the editor opened. Follow a rule link to jump to that condition. Select a coloured symbol beside a rule to toggle its findings.
-- **Participant preview** checks access to the saved activity for an actively enrolled account. Select the account to see the access decision and any reasons Moodle reports. Course editors need the preview permission, permission to view participants and access to all groups. Moodle managers receive the plugin’s preview permission by default.
+- **Participant preview** checks access to the saved activity or course section for an actively enrolled account. Select the account and choose **Check access** to see Moodle’s decision and any blocking reasons it reports. A section preview checks the section only; check each activity or resource for its full access result. Course editors need the preview permission, permission to view participants and access to all groups. Section previews also require permission to edit course settings. Moodle managers receive the plugin’s preview permission by default.
 - **Help** explains the report, preview and settings. The information icons open the relevant topic.
 
 Try adding a condition that requires an activity to be completed. In a nested group, add a condition that requires the same activity to remain incomplete. If both are mandatory, the helper shows the conflict and links both conditions. Edit and save the rules as usual in Moodle.
@@ -42,7 +42,7 @@ Try adding a condition that requires an activity to be completed. In a nested gr
 
 The helper detects structural issues such as empty groups and duplicates. It can also recognise known relationships, for example between date limits or completion states for the same activity. Unfamiliar conditions remain open in the logic analysis. For extensions such as Certificate Issued, the participant preview uses Moodle’s actual access decision. The detail of the reason depends on what the condition supplies to Moodle.
 
-The scenario table uses assumed rule outcomes and shows representative cases for larger trees. The participant preview checks access to the activity itself. Features inside an activity can apply their own restrictions.
+The scenario table uses assumed rule outcomes and shows representative cases for larger trees. Participant previews use the saved state; save changes before checking again. An accessible section can contain activities or resources with additional restrictions. Features inside an activity can also apply their own restrictions.
 
 ## Optional AI (beta)
 

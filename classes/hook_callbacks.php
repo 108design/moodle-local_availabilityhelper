@@ -40,6 +40,7 @@ final class hook_callbacks {
             \local_availabilityhelper\local\editor_help::preview_cmid(),
             \local_availabilityhelper\local\editor_help::section(),
             \local_availabilityhelper\local\editor_help::explanation(),
+            \local_availabilityhelper\local\editor_help::preview_sectionid(),
         ]);
     }
 }

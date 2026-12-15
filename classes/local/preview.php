@@ -17,7 +17,7 @@ use core_availability\info_module;
 use core_availability\info_section;
 use core_availability\tree;
 
-/** Read-only checks for an active participant's access to a saved activity. */
+/** Read-only checks for an active participant's access to a saved activity or section. */
 final class preview {
     /** @var string Permission for the preview of another user's availability. */
     private const CAPABILITY = 'local/availabilityhelper:preview';
@@ -28,12 +28,13 @@ final class preview {
     /**
      * Both page registration and AJAX use the same access policy.
      *
-     * @param \context_module $context Saved activity context
+     * @param \context_module|\context_course $context Saved activity or section context
      * @return bool
      */
-    public static function can_use(\context_module $context): bool {
+    public static function can_use(\context_module|\context_course $context): bool {
         $coursecontext = $context->get_course_context();
-        return has_capability(self::CAPABILITY, $context)
+        return (!($context instanceof \context_course) || has_capability('moodle/course:update', $context))
+            && has_capability(self::CAPABILITY, $context)
             && has_capability('moodle/course:manageactivities', $context)
             && has_capability('moodle/course:viewparticipants', $coursecontext)
             && has_capability('moodle/site:accessallgroups', $coursecontext);
@@ -79,13 +80,7 @@ final class preview {
      * @return array
      */
     public static function check(\stdClass $course, \context_module $context, int $userid): array {
-        global $DB;
-        $coursecontext = $context->get_course_context();
-        $user = $DB->get_record('user', ['id' => $userid], 'id,deleted,suspended,confirmed');
-        if (!$user || $user->deleted || $user->suspended || !$user->confirmed || isguestuser($user)
-                || !is_enrolled($coursecontext, $userid, '', true)) {
-            throw new \moodle_exception('previewuserunavailable', 'local_availabilityhelper');
-        }
+        self::require_participant($context->get_course_context(), $userid);
         if (!can_access_course($course, $userid, '', true)) {
             return ['allowed' => false, 'reasons' => [self::reason('course', 'previewcourseblocked')]];
         }
@@ -123,6 +118,58 @@ final class preview {
             $reasons[] = self::reason('activity', 'previewotherrestriction');
         }
         return ['allowed' => false, 'reasons' => $reasons];
+    }
+
+    /**
+     * Evaluate the saved section for the subject; individual activities have additional gates.
+     *
+     * @param \stdClass $course Selected section's course
+     * @param int $sectionid Saved section ID
+     * @param int $userid Participant
+     * @return array
+     */
+    public static function check_section(\stdClass $course, int $sectionid, int $userid): array {
+        $context = \context_course::instance($course->id);
+        self::require_participant($context, $userid);
+        if (!can_access_course($course, $userid, '', true)) {
+            return ['allowed' => false, 'reasons' => [self::reason('course', 'previewcourseblocked')]];
+        }
+
+        $modinfo = get_fast_modinfo($course, $userid);
+        $section = $modinfo->get_section_info_by_id($sectionid, MUST_EXIST);
+        if ($section->uservisible) {
+            return ['allowed' => true, 'reasons' => []];
+        }
+
+        $reasons = [];
+        if (!$section->visible && !has_capability('moodle/course:viewhiddensections', $context, $userid)) {
+            $reasons[] = self::reason('section', 'previewsectionhidden');
+        }
+        if (!$section->get_available() && !has_capability('moodle/course:ignoreavailabilityrestrictions', $context, $userid)) {
+            $text = self::description(new info_section($section), $section->availability, $section->availableinfo,
+                $modinfo, $userid) ?? get_string('previewsectionblocked', 'local_availabilityhelper');
+            $reasons[] = ['scope' => 'section', 'text' => $text];
+        }
+        if (!$reasons) {
+            // Course formats or delegated sections may supply a gate without an availability description.
+            $reasons[] = self::reason('section', 'previewsectionblocked');
+        }
+        return ['allowed' => false, 'reasons' => $reasons];
+    }
+
+    /**
+     * Reject identities outside the active course enrolments before evaluating availability.
+     *
+     * @param \context_course $context Course context
+     * @param int $userid Participant ID
+     */
+    private static function require_participant(\context_course $context, int $userid): void {
+        global $DB;
+        $user = $DB->get_record('user', ['id' => $userid], 'id,deleted,suspended,confirmed');
+        if (!$user || $user->deleted || $user->suspended || !$user->confirmed || isguestuser($user)
+                || !is_enrolled($context, $userid, '', true)) {
+            throw new \moodle_exception('previewuserunavailable', 'local_availabilityhelper');
+        }
     }
 
     /**

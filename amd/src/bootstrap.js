@@ -48,8 +48,9 @@ const contentVisibleWhenUnavailable = () => {
  * @param {number} cmid Saved activity ID if participant preview is enabled
  * @param {?Object} section Saved containing section for activity editors
  * @param {?Object} explanation Configuration for the optional AI action
+ * @param {number} sectionid Saved section ID if section preview is enabled
  */
-export const init = (cmid = 0, section = null, explanation = null) => {
+export const init = (cmid = 0, section = null, explanation = null, sectionid = 0) => {
     let ready;
     let timer;
     let pending;
@@ -79,7 +80,7 @@ export const init = (cmid = 0, section = null, explanation = null) => {
         ready ||= ensurePanelStyles().then(() => UI.initialise(editor, cmid, refresh, explanation, () => {
             checkInputs();
             refresh();
-        }, document.querySelector('#id_availabilityconditionsjson')?.dataset.availabilityHelperScope || ''));
+        }, document.querySelector('#id_availabilityconditionsjson')?.dataset.availabilityHelperScope || '', sectionid));
         timer = window.setTimeout(async() => {
             await ready;
             refresh();

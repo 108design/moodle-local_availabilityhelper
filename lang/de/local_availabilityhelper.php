@@ -122,7 +122,7 @@ $string['ailimit'] = 'Die Zugangswege sind für eine KI-Erklärung zu umfangreic
 $string['ainote'] = 'Die KI verwendet Regeltypen, Positionen und die Ergebnisse der Zweiganalyse.';
 $string['aipartial'] = 'Die KI kann nur einen Teil der Regelstruktur erklären.';
 $string['aipermission'] = 'Sie haben hier keine Berechtigung, die Regelwirkung mit KI erklären zu lassen.';
-$string['aipolicy'] = 'Stimme den KI-Nutzungsbedingungen von Moodle zu und starten Sie die Anfrage erneut.';
+$string['aipolicy'] = 'Stimmen Sie den KI-Nutzungsbedingungen von Moodle zu und starten Sie die Anfrage erneut.';
 $string['aisuggest'] = 'KI-Vorschläge anzeigen';
 $string['aiadvicenote'] = 'Die KI leitet mögliche Ziele aus dem Konflikt ab. Sie entscheiden, welches Ziel passt.';
 $string['aisuggestions'] = 'Mögliche Lösungen für den Konflikt';
@@ -169,7 +169,7 @@ $string['previewdeleting'] = 'Die Aktivität ist zum Löschen vorgemerkt.';
 $string['previewhidden'] = 'Die Aktivität ist für dieses Konto ausgeblendet.';
 $string['previewviewcapability'] = 'Dem Konto fehlt die Berechtigung zum Ansehen dieser Aktivität.';
 $string['previewotherrestriction'] = 'Moodle sperrt die Aktivität. Die Aktivität oder das Kursformat hat keinen genaueren Grund geliefert.';
-$string['previewpermission'] = 'Ihnen fehlt die Berechtigung für die Teilnehmervorschau dieser Aktivität.';
+$string['previewpermission'] = 'Sie haben hier keine Berechtigung für die Teilnehmervorschau.';
 $string['previewuserunavailable'] = 'Dieses Konto steht in diesem Kurs nicht für die Vorschau zur Verfügung.';
 $string['availabilityhelper:preview'] = 'Zugang für andere eingeschriebene Teilnehmer/innen prüfen';
 $string['helptopics'] = 'Hilfethemen';
@@ -194,3 +194,19 @@ $string['updateinfo_line'] = 'Dieses Paket gehört zu einer anderen Ausgabe als 
 $string['updateinfo_mismatch'] = 'Der eingebettete Herausgebernachweis konnte mit den Angaben des installierten Plugins nicht bestätigt werden.';
 $string['updateinfo_unavailable'] = 'Die Herausgeberinformationen für das ausgewählte Paket konnten nicht gelesen werden.';
 $string['updateinfo_choice'] = 'Kontrollieren Sie vor dem Fortfahren die Paketquelle und Moodles Prüfergebnisse. Mit „{$a}“ unten können Sie abbrechen.';
+
+$string['previewsectionscope'] = 'Diese Vorschau prüft den Zugang zum gespeicherten Abschnitt. Ob das Konto vollständigen Zugriff auf eine Aktivität oder Ressource hat, sehen Sie nur bei der jeweiligen Aktivität oder Ressource.';
+
+$string['previewsectionsaved'] = 'Moodle prüft den gespeicherten Abschnitt. Speichern Sie Änderungen vor einer erneuten Prüfung.';
+
+$string['previewsectionallowed'] = 'Abschnitt zugänglich';
+
+$string['previewsectiondenied'] = 'Abschnitt gesperrt';
+
+$string['previewsectionhidden'] = 'Dieser Abschnitt ist für das Konto verborgen.';
+
+$string['topic_sectionpreview_body'] = 'Wählen Sie ein aktiv eingeschriebenes Testkonto und klicken Sie auf „Zugang prüfen“. Moodle prüft den gespeicherten Abschnitt einschließlich Sichtbarkeit und Voraussetzungen. Regeln installierter Erweiterungen wertet Moodle selbst aus. Speichern Sie Änderungen am Abschnitt vor einer erneuten Prüfung. Aktivitäten und Ressourcen können zusätzliche Voraussetzungen oder Berechtigungen haben. Prüfen Sie deshalb den vollständigen Zugriff jeweils dort. Die Kontosuche erfordert die Rechte für die Teilnehmerliste, den Zugriff auf alle Gruppen und die Teilnehmervorschau.';
+
+$string['detail_sectionpreview'] = 'Abschnittsvorschau';
+
+$string['detail_sectionpreview_help'] = 'Prüft den gespeicherten Abschnitt für das gewählte Konto. Prüfen Sie den vollständigen Zugriff bei der einzelnen Aktivität oder Ressource. Ungespeicherte Änderungen sind nicht enthalten.';

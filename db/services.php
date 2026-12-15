@@ -24,7 +24,7 @@ $functions = [
     ],
     'local_availabilityhelper_participant_preview' => [
         'classname' => \local_availabilityhelper\external\participant_preview::class,
-        'description' => 'Search eligible course participants or check access to a saved activity.',
+        'description' => 'Search eligible course participants or check access to a saved activity or section.',
         'type' => 'read',
         'ajax' => true,
         'capabilities' => 'local/availabilityhelper:preview',

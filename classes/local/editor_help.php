@@ -20,6 +20,9 @@ final class editor_help {
     /** @var int Saved activity eligible for a participant preview */
     private static int $cmid = 0;
 
+    /** @var int Saved section eligible for a participant preview */
+    private static int $sectionid = 0;
+
     /** @var ?array Context of the activity's saved section */
     private static ?array $section = null;
 
@@ -45,6 +48,13 @@ final class editor_help {
             self::$cmid = $PAGE->context->instanceid;
             self::$topics[] = 'preview';
         }
+        if ($section && $PAGE->context instanceof \context_course && preview::can_use($PAGE->context)) {
+            $sectionid = optional_param('id', 0, PARAM_INT);
+            if (get_fast_modinfo($PAGE->course)->get_section_info_by_id($sectionid)) {
+                self::$sectionid = $sectionid;
+                self::$topics[] = 'preview';
+            }
+        }
         $aienabled = rule_explanation::enabled();
         $canconfigure = has_capability('moodle/site:config', \context_system::instance());
         if (($aienabled || $canconfigure) && rule_explanation::can_use($PAGE->context)) {
@@ -66,6 +76,11 @@ final class editor_help {
     /** @return int Activity ID if the separate preview is available. */
     public static function preview_cmid(): int {
         return self::$cmid;
+    }
+
+    /** @return int Section ID if the separate section preview is available. */
+    public static function preview_sectionid(): int {
+        return self::$sectionid;
     }
 
     /** @return ?array Saved containing section for the joint analysis. */
@@ -91,8 +106,9 @@ final class editor_help {
         foreach (self::$topics as $topic) {
             $title = get_string('topic_' . $topic, 'local_availabilityhelper');
             $options[$topic] = $title;
+            $bodykey = $topic === 'preview' && self::$sectionid ? 'topic_sectionpreview_body' : 'topic_' . $topic . '_body';
             $body = \html_writer::tag('h3', $title, ['tabindex' => '-1']) .
-                \html_writer::tag('p', get_string('topic_' . $topic . '_body', 'local_availabilityhelper'));
+                \html_writer::tag('p', get_string($bodykey, 'local_availabilityhelper'));
             if ($topic === 'analysis') {
                 $body .= \html_writer::tag('p', get_string('topic_analysis_review', 'local_availabilityhelper'));
             } else if ($topic === 'explanation') {
@@ -140,7 +156,8 @@ final class editor_help {
     private static function icon(string $topic): string {
         global $CFG, $PAGE, $OUTPUT;
         $url = new \moodle_url($PAGE->url, ['ahhelp' => $topic]);
-        $icon = new \help_icon('detail_' . $topic, 'local_availabilityhelper');
+        $key = $topic === 'preview' && self::$sectionid ? 'detail_sectionpreview' : 'detail_' . $topic;
+        $icon = new \help_icon($key, 'local_availabilityhelper');
         $data = (array)$icon->export_for_template($OUTPUT);
         $data['completedoclink'] = \html_writer::link($url, get_string('helpmore', 'local_availabilityhelper'),
             ['class' => 'local-availabilityhelper-topic-link']);

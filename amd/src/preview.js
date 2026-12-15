@@ -40,17 +40,22 @@ const button = (classes, label) => {
  * @param {HTMLElement} container Preview tab
  * @param {number} cmid Saved activity ID
  * @param {Function} text Localised string lookup
+ * @param {number} sectionid Saved section ID, or zero for an activity
  * @returns {Function}
  */
-export const mount = (container, cmid, text) => {
+export const mount = (container, cmid, text, sectionid = 0) => {
     const box = element('div', 'local-availabilityhelper__preview');
     box.id = 'local-availabilityhelper-preview';
+    if (sectionid) {
+        box.append(element('p', 'small text-muted mb-3', text('previewsectionscope')));
+    }
 
     const userLabel = element('label', 'local-availabilityhelper__preview-label', text('previewparticipant'));
     const field = element('div', 'local-availabilityhelper__preview-account');
     const user = element('select', 'form-select');
     user.id = 'local-availabilityhelper-preview-user';
     user.dataset.cmid = cmid;
+    user.dataset.sectionid = sectionid;
     user.dataset.searchShort = text('previewsearchshort');
     user.dataset.noMatches = text('previewnomatches');
     user.dataset.searchFailed = text('previewsearchfailed');
@@ -98,14 +103,15 @@ export const mount = (container, cmid, text) => {
         checkButton.disabled = true;
         announce('previewchecking');
         try {
-            const {result: preview} = await load(cmid, {userid: Number(user.value)});
+            const {result: preview} = await load(cmid, {userid: Number(user.value), sectionid});
             if (token !== request) {
                 return;
             }
             const result = element('div', 'border-top mt-3 pt-3');
-            result.append(element('h3', 'h6 mb-0 ' + (preview.allowed ? 'text-success' : 'text-danger'),
-                text(preview.allowed ? 'previewallowed' : 'previewblocked')),
-                element('p', 'small text-muted mt-1 mb-0', text('previewsaved')));
+            const outcome = sectionid ? (preview.allowed ? 'previewsectionallowed' : 'previewsectiondenied')
+                : (preview.allowed ? 'previewallowed' : 'previewblocked');
+            result.append(element('h3', 'h6 mb-0 ' + (preview.allowed ? 'text-success' : 'text-danger'), text(outcome)),
+                element('p', 'small text-muted mt-1 mb-0', text(sectionid ? 'previewsectionsaved' : 'previewsaved')));
             if (preview.reasons.length) {
                 const list = element('ul', 'list-unstyled mb-0');
                 const scopes = {course: 'previewcourse', section: 'previewsection', activity: 'previewactivity'};
